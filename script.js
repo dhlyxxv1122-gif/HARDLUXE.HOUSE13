@@ -1,13 +1,14 @@
-const defaults = { name: 'HARDLUXE', handle: 'hardluxe', phone: '' };
+const defaults = { name: 'HARDLUXE', handle: 'hardluxe', phone: '6283137151635' };
 let profile = { ...defaults };
 try {
   const saved = localStorage.getItem('hardluxe-profile');
   if (saved) profile = { ...defaults, ...JSON.parse(saved) };
   else {
     const previous = JSON.parse(localStorage.getItem('glitzy-profile') || '{}');
-    profile.phone = previous.phone || '';
+    profile.phone = previous.phone || defaults.phone;
   }
 } catch {}
+if (!profile.phone) profile.phone = defaults.phone;
 const byId = id => document.getElementById(id);
 const dialog = byId('dialog');
 const body = byId('dialogBody');
@@ -111,4 +112,6 @@ byId('report').addEventListener('click', () => {
   });
 });
 render();
+
+
 
